@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Visualizing Black Identity: A Digital Art Analysis Website</title>
+	<style>
+		:root {
+			--bg: #0b0c10;
+			--text: #f5f6f7;
+			--muted: #b9bdc7;
+			--line: rgba(255, 255, 255, .12);
+			--accent: #7dd3fc;
+			--accent2: #a78bfa;
+			--shadow: 0 10px 30px rgba(0, 0, 0, .35);
+			--radius: 16px;
+			--max: 1100px;
+		}
+
+		* {
+			box-sizing: border-box
+		}
+
+		body {
+			margin: 0;
+			font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+			color: var(--text);
+			background: radial-gradient(1200px 700px at 20% 0%, rgba(167, 139, 250, .18), transparent 55%),
+				radial-gradient(1200px 700px at 80% 0%, rgba(125, 211, 252, .14), transparent 55%),
+				var(--bg);
+			line-height: 1.6;
+		}
+
+		a {
+			color: inherit
+		}
+
+		.wrap {
+			max-width: var(--max);
+			margin: 0 auto;
+			padding: 24px
+		}
+
+		header {
+			position: sticky;
+			top: 0;
+			z-index: 50;
+			background: rgba(11, 12, 16, .7);
+			backdrop-filter: blur(10px);
+			border-bottom: 1px solid var(--line);
+		}
+
+		.nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 14px 24px;
+			max-width: var(--max);
+			margin: 0 auto;
+		}
+
+		.brand {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+		}
+
+		.brand strong {
+			font-size: 14px;
+			letter-spacing: .08em;
+			text-transform: uppercase
+		}
+
+		.brand span {
+			font-size: 12px;
+			color: var(--muted)
+		}
+
+		.links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px
+		}
+
+		.links a {
+			text-decoration: none;
+			padding: 8px 10px;
+			border: 1px solid transparent;
+			border-radius: 999px;
+			font-size: 13px;
+			color: var(--muted);
+		}
+
+		.links a:hover {
+			border-color: var(--line);
+			color: var(--text);
+			background: rgba(255, 255, 255, .04);
+		}
+
+		.hero {
+			padding: 36px 0 10px;
+		}
+
+		.hero-grid {
+			display: grid;
+			grid-template-columns: 1.2fr .8fr;
+			gap: 18px;
+			align-items: stretch;
+		}
+
+		@media (max-width: 900px) {
+			.hero-grid {
+				grid-template-columns: 1fr
+			}
+		}
+
+		.card {
+			background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .02));
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			box-shadow: var(--shadow);
+			padding: 18px;
+		}
+
+		h1 {
+			margin: 0 0 10px;
+			font-size: 34px;
+			line-height: 1.15
+		}
+
+		.sub {
+			color: var(--muted);
+			margin: 0
+		}
+
+		.pillrow {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 14px
+		}
+
+		.pill {
+			font-size: 12px;
+			padding: 7px 10px;
+			border-radius: 999px;
+			border: 1px solid var(--line);
+			color: var(--muted);
+			background: rgba(255, 255, 255, .03);
+		}
+
+		.pill b {
+			color: var(--text);
+			font-weight: 600
+		}
+
+		.cta {
+			margin-top: 14px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.btn {
+			border: 1px solid var(--line);
+			background: rgba(255, 255, 255, .04);
+			color: var(--text);
+			text-decoration: none;
+			padding: 10px 12px;
+			border-radius: 12px;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 14px;
+		}
+
+		.btn:hover {
+			border-color: rgba(255, 255, 255, .22);
+			background: rgba(255, 255, 255, .06)
+		}
+
+		.btn.primary {
+			border-color: transparent;
+			background: linear-gradient(90deg, rgba(125, 211, 252, .28), rgba(167, 139, 250, .28));
+		}
+
+		section {
+			padding: 22px 0
+		}
+
+		.sec-head {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 12px
+		}
+
+		.sec-head h2 {
+			margin: 0;
+			font-size: 22px
+		}
+
+		.sec-head p {
+			margin: 0;
+			color: var(--muted);
+			font-size: 14px
+		}
+
+		.grid2 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 16px
+		}
+
+		@media (max-width: 900px) {
+			.grid2 {
+				grid-template-columns: 1fr
+			}
+		}
+
+		.quote {
+			margin: 0;
+			padding: 14px 14px;
+			border-left: 3px solid var(--accent);
+			background: rgba(125, 211, 252, .07);
+			border-radius: 12px;
+			color: var(--text);
+		}
+
+		.quote small {
+			display: block;
+			margin-top: 8px;
+			color: var(--muted)
+		}
+
+		.kicker {
+			font-size: 12px;
+			letter-spacing: .08em;
+			text-transform: uppercase;
+			color: var(--muted);
+			margin: 0 0 6px;
+		}
+
+		.art-block {
+			display: grid;
+			grid-template-columns: .9fr 1.1fr;
+			gap: 16px;
+			align-items: start;
+		}
+
+		@media (max-width: 900px) {
+			.art-block {
+				grid-template-columns: 1fr
+			}
+		}
+
+		figure.media {
+			margin: 0;
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			overflow: hidden;
+			background: rgba(255, 255, 255, .03);
+		}
+
+		figure.media img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+
+		figure.media figcaption {
+			padding: 10px 12px;
+			color: var(--muted);
+			font-size: 12px;
+			border-top: 1px solid var(--line);
+		}
+
+		.meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 10px
+		}
+
+		.tag {
+			font-size: 12px;
+			border: 1px solid var(--line);
+			color: var(--muted);
+			padding: 6px 8px;
+			border-radius: 999px;
+		}
+
+		.divider {
+			border-top: 1px solid var(--line);
+			margin: 20px 0
+		}
+
+		.list {
+			margin: 10px 0 0;
+			padding-left: 18px;
+			color: var(--muted);
+		}
+
+		.note {
+			background: rgba(167, 139, 250, .08);
+			border: 1px solid rgba(167, 139, 250, .18);
+			border-radius: var(--radius);
+			padding: 14px;
+			color: var(--text);
+		}
+
+		footer {
+			border-top: 1px solid var(--line);
+			color: var(--muted);
+			padding: 24px 0 40px;
+			font-size: 13px;
+		}
+
+		.two-col {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 16px;
+		}
+
+		@media (max-width: 900px) {
+			.two-col {
+				grid-template-columns: 1fr
+			}
+		}
+
+		.small {
+			font-size: 13px;
+			color: var(--muted)
+		}
+
+		.toc {
+			display: grid;
+			gap: 10px;
+		}
+
+		.toc a {
+			text-decoration: none;
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 10px 12px;
+			background: rgba(255, 255, 255, .03);
+			color: var(--text);
+		}
+
+		.toc a span {
+			display: block;
+			color: var(--muted);
+			font-size: 12px;
+			margin-top: 2px
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<div class="nav">
+			<div class="brand">
+				<strong>Visualizing Black Identity</strong>
+				<span>Digital Art Analysis Website • Racial Formation Framework</span>
+			</div>
+			<nav class="links" aria-label="Primary">
+				<a href="#overview">Overview</a>
+				<a href="#framework">Framework</a>
+				<a href="#catlett">Catlett</a>
+				<a href="#butler">Butler</a>
+				<a href="#media">Media</a>
+				<a href="#gallery">Primary Sources</a>
+				<a href="#present">Past → Present</a>
+				<a href="#works">Works Cited</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="wrap">
+		<!-- HERO -->
+		<section class="hero" id="overview">
+			<div class="hero-grid">
+				<div class="card">
+					<p class="kicker">Updated Title & Project Description</p>
+					<h1>Visualizing Black Identity: A Digital Art Analysis Website</h1>
+					<p class="sub">
+						This project examines how Black visual artists use art to challenge racial representation,
+						reclaim identity, and make visible histories that dominant narratives often overlook.
+						Using Omi and Winant’s theory of racial formation as the central framework, the website shows
+						how art exposes race as socially constructed—and critiques the political forces that shape racial meaning.
+					</p>
+
+					<div class="pillrow">
+						<div class="pill"><b>Core lens:</b> Omi &amp; Winant (Racial Formation)</div>
+						<div class="pill"><b>Supporting lens:</b> Du Bois (Double Consciousness)</div>
+						<div class="pill"><b>Themes:</b> identity • resistance • representation • liberation</div>
+					</div>
+
+					<div class="cta">
+						<a class="btn primary" href="#framework">Start with the framework →</a>
+						<a class="btn" href="#gallery">Jump to primary sources</a>
+					</div>
+				</div>
+
+				<div class="card">
+					<p class="kicker">Site Map</p>
+					<div class="toc">
+						<a href="#framework">1) Framework & Readings<span>Racial formation + double consciousness</span></a>
+						<a href="#catlett">2) Catlett: The Sharecropper<span>Dignity, labor, and quiet defiance</span></a>
+						<a href="#butler">3) Butler: Quilt Portraiture<span>Layered identity and reformation of meaning</span></a>
+						<a href="#media">4) Media Connection<span>Hip Hop as cultural resistance</span></a>
+						<a href="#present">5) Past → Present<span>How these struggles shape today</span></a>
+						<a href="#works">6) Works Cited<span>MLA citations</span></a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- FRAMEWORK -->
+		<section id="framework">
+			<div class="sec-head">
+				<h2>Framework: Racial Formation &amp; Double Consciousness</h2>
+				<p>How theory guides what the website sees</p>
+			</div>
+
+			<div class="grid2" style="margin-top:14px;">
+				<div class="card">
+					<p class="kicker">Omi &amp; Winant — Racial Formation</p>
+					<p>
+						Omi and Winant’s racial formation theory frames the project by treating race as something
+						made and remade through history, power, and institutions—not as something natural or fixed.
+						This lens helps interpret visual art as a site where racial meanings are reproduced, challenged,
+						and reimagined.
+					</p>
+					<blockquote class="quote">
+						“Race is a concept which signifies and symbolizes social conflicts and interests by referring to different types of human bodies.”
+						<small>— Omi &amp; Winant, <em>Racial Formation in the United States</em>.</small>
+					</blockquote>
+					<ul class="list">
+						<li>Race as socially produced over time</li>
+						<li>Art as a cultural intervention into racial meaning</li>
+						<li>Representation as political, not neutral</li>
+					</ul>
+				</div>
+
+				<div class="card">
+					<p class="kicker">Du Bois — Double Consciousness</p>
+					<p>
+						Du Bois’s concept of double consciousness supports the analysis by explaining the tension
+						Black artists often navigate: creating from an internal sense of identity while remaining aware
+						of how Blackness has been viewed, misrepresented, or surveilled by the broader society.
+					</p>
+					<blockquote class="quote" style="border-left-color: var(--accent2); background: rgba(167,139,250,.07);">
+						“...always looking at one’s self through the eyes of others...”
+						<small>— W. E. B. Du Bois, <em>The Souls of Black Folk</em>.</small>
+					</blockquote>
+
+					<blockquote class="quote" style="margin-top:12px; border-left-color: var(--accent2); background: rgba(167,139,250,.07);">
+						“One ever feels his two-ness,—an American, a Negro; two souls, two thoughts...”
+						<small>— W. E. B. Du Bois, <em>The Souls of Black Folk</em>.</small>
+					</blockquote>
+
+					<ul class="list">
+						<li>Identity shaped by selfhood + external perception</li>
+						<li>Art as a way to refuse imposed definitions</li>
+						<li>Seeing representation as a lived tension</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<div class="divider"></div>
+
+		<!-- CATLETT -->
+		<section id="catlett">
+			<div class="sec-head">
+				<h2>Elizabeth Catlett: The Visual Politics of Dignity</h2>
+				<p>Primary source analysis</p>
+			</div>
+
+			<div class="art-block" style="margin-top:14px;">
+				<figure class="media" aria-label="Elizabeth Catlett Sharecropper image">
+					<img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/364497/1979835/thumbnail" alt="Elizabeth Catlett, Sharecropper (linocut), portrait of an anonymous woman wearing a wide-brimmed hat" loading="lazy">
+					<figcaption>
+						Elizabeth Catlett, <em>Sharecropper</em> (1952; published 1968–70). Image via The Metropolitan Museum of Art.
+					</figcaption>
+				</figure>
+
+				<div class="card">
+					<p>
+						Elizabeth Catlett’s <em>The Sharecropper</em> elevates Black working-class womanhood by centering strength,
+						resilience, and quiet defiance. Rather than presenting the subject as a symbol of exploitation or invisibility,
+						Catlett’s lines and textures emphasize grounded presence and self-possession. The portrait functions as a refusal:
+						it rejects historical portrayals that flatten Black labor into stereotype.
+					</p>
+
+					<div class="meta">
+						<span class="tag">dignity</span>
+						<span class="tag">labor</span>
+						<span class="tag">resistance</span>
+						<span class="tag">representation</span>
+					</div>
+
+					<blockquote class="quote" style="margin-top:12px;">
+						“No, I do not weep at the world—I am too busy sharpening my oyster knife.”
+						<small>— Zora Neale Hurston, “How It Feels to Be Colored Me.”</small>
+					</blockquote>
+
+					<p style="margin-top:12px;">
+						Connecting this to the Harlem Renaissance, Catlett’s work aligns with writers such as Hurston and Langston Hughes,
+						who reclaimed narrative authority by refusing stereotypes and insisting on the fullness of ordinary Black life.
+						Through racial formation theory, <em>The Sharecropper</em> becomes a visual intervention that reshapes racial meaning
+						by asserting humanity, pride, and historical visibility.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<div class="divider"></div>
+
+		<!-- BUTLER -->
+		<section id="butler">
+			<div class="sec-head">
+				<h2>Bisa Butler: Contemporary Reformations of Identity</h2>
+				<p>Textile portraiture and layered meaning</p>
+			</div>
+
+			<div class="art-block" style="margin-top:14px;">
+				<figure class="media" aria-label="Bisa Butler quilt image">
+					<img src="https://upload.wikimedia.org/wikipedia/en/thumb/6/6f/Don%27t_Tread_on_Me%2C_God_Damn%2C_Let%27s_Go%21_-_The_Harlem_Hellfighters_2021.jpg/500px-Don%27t_Tread_on_Me%2C_God_Damn%2C_Let%27s_Go%21_-_The_Harlem_Hellfighters_2021.jpg" alt="Bisa Butler quilt featuring a group portrait of the Harlem Hellfighters in vibrant patterned textiles" loading="lazy">
+					<figcaption>
+						Bisa Butler, <em>Don’t Tread on Me, God Damn, Let’s Go! — The Harlem Hellfighters</em> (2021). Image via Wikipedia.
+					</figcaption>
+				</figure>
+
+				<div class="card">
+					<p>
+						Bisa Butler’s quilt-based portraits use color, pattern, and textile layering to represent African American identity
+						as vibrant and multidimensional. The material form matters: layering becomes a visual argument against flat,
+						singular definitions historically imposed on Black people. Butler’s portraits insist that Black subjects are central,
+						complex, and fully alive.
+					</p>
+
+					<div class="meta">
+						<span class="tag">multiplicity</span>
+						<span class="tag">reclamation</span>
+						<span class="tag">cultural memory</span>
+						<span class="tag">racial meaning</span>
+					</div>
+
+					<p style="margin-top:12px;">
+						Through Omi and Winant’s racial formation framework, Butler’s work can be read as a reformation of racial meaning.
+						It refuses historical distortions in mainstream American art and replaces them with images that emphasize depth,
+						self-definition, and dignity. In this sense, Butler extends traditions visible in Catlett and Harlem Renaissance writers:
+						using culture to resist imposed identities and assert liberated forms of representation.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<div class="divider"></div>
+
+		<!-- MEDIA -->
+		<section id="media">
+			<div class="sec-head">
+				<h2>Media Connection: Hip Hop as Cultural Resistance</h2>
+				<p>Crash Course Black American History #47</p>
+			</div>
+
+			<div class="grid2" style="margin-top:14px;">
+				<div class="card">
+					<p>
+						Even though this project focuses on visual art, the <em>Crash Course Black American History</em> video on Hip Hop
+						strengthens the analysis by showing how artistic expression becomes a response to structural inequality, police violence,
+						and social neglect. The same forces that shape Hip Hop’s emergence also shape the visual art examined here.
+					</p>
+
+					<p class="kicker" style="margin-top:10px;">Key points from the video</p>
+					<ul class="list">
+						<li>Hip Hop emerges in the late 1970s in Harlem/South Bronx as a creative response to inequality and disinvestment.</li>
+						<li>It becomes a cultural toolkit for voice and community: music, performance, and visual expression work together.</li>
+						<li>The video highlights major artists and the genre’s evolving role as both cultural critique and mainstream industry.</li>
+					</ul>
+
+					<blockquote class="quote" style="margin-top:12px;">
+						<strong>.</strong>
+						<small</small>
+					</blockquote>
+				</div>
+
+				<div class="card">
+					<p class="kicker">Embedded Video</p>
+					<div style="position:relative; padding-top:56.25%; border-radius: var(--radius); overflow:hidden; border:1px solid var(--line); background:rgba(255,255,255,.03);">
+						<iframe title="Rap and Hip Hop: Crash Course Black American History #47" src="https://www.youtube.com/embed/RHCA5b9TkVg" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+						</iframe>
+					</div>
+					<p class="small" style="margin-top:10px;">
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<div class="divider"></div>
+
+		<!-- PRIMARY SOURCES / GALLERY -->
+		<section id="gallery">
+			<div class="sec-head">
+				<h2>Primary Sources Gallery</h2>
+				<p>Two primary sources + visual analysis</p>
+			</div>
+
+			<div class="grid2" style="margin-top:14px;">
+				<div class="card">
+					<p class="kicker">Primary Source 1</p>
+					<h3 style="margin:0 0 6px;">Elizabeth Catlett, <em>The Sharecropper</em></h3>
+					<p class="small" style="margin:0 0 12px;">Why it fits: dignity, labor, Black womanhood, resisting stereotypes.</p>
+					<ul class="list">
+						<li><b>What we see:</b> strong, sculpted lines; a steady gaze; texture that suggests endurance and presence</li>
+						<li><b>What it argues:</b> dignity as a political claim—Black labor and Black womanhood are not marginal</li>
+						<li><b>Framework link:</b> racial formation—representation reshapes what “Blackness” is allowed to mean in public memory</li>
+					</ul>
+				</div>
+
+				<div class="card">
+					<p class="kicker">Primary Source 2</p>
+					<h3 style="margin:0 0 6px;">Bisa Butler, <em>(Chosen Work)</em></h3>
+					<p class="small" style="margin:0 0 12px;">Why it fits: layered identity, reimagining Black visibility, redefinition.</p>
+					<ul class="list">
+						<li><b>What we see:</b> bold color, patterned textiles, and layering that refuses a single “flat” identity</li>
+						<li><b>What it argues:</b> complexity and joy as forms of resistance against historical distortion</li>
+						<li><b>Framework link:</b> racial formation + double consciousness—identity is lived internally but read publicly through social power</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<div class="divider"></div>
+
+		<!-- PAST TO PRESENT -->
+		<section id="present">
+			<div class="sec-head">
+				<h2>Connecting Past to Present</h2>
+				<p>Why these artistic interventions still matter</p>
+			</div>
+
+			<div class="two-col" style="margin-top:14px;">
+				<div class="card">
+					<p class="kicker">Continuities</p>
+					<p>
+						Across Catlett, Butler, and Hip Hop, creativity works as a form of resistance: it challenges imposed narratives,
+						makes visible what institutions ignore, and asserts self-defined identity. These works show that representation is
+						never neutral—who gets seen (and how) is a political question.
+					</p>
+					<ul class="list">
+						<li>Visibility as resistance</li>
+						<li>Culture as historical interpretation</li>
+						<li>Racial meaning shaped through power</li>
+					</ul>
+				</div>
+
+				<div class="card">
+					<p class="kicker">Modern Example: National Portrait Gallery (Obama Portraits)</p>
+					<p>
+						A modern example of racial formation in action is the Smithsonian National Portrait Gallery’s official Obama portraits
+						(Kehinde Wiley for Barack Obama and Amy Sherald for Michelle Obama). These portraits matter not only because of who they depict,
+						but because they reshape what “official” national representation looks like inside a major cultural institution.
+					</p>
+
+					<blockquote class="quote" style="margin-top:12px;">
+						<strong>Framework connection:</strong> Omi &amp; Winant emphasize that race is produced through the relationship between institutions and cultural representation. When a national museum expands whose stories and aesthetics belong in “official” portraiture, it participates in redefining racial meaning in public memory.
+						<small>(analysis connecting the example to racial formation.)</small>
+					</blockquote>
+				</div>
+			</div>
+		</section>
+
+		<div class="divider"></div>
+
+		<!-- CONCLUSION -->
+		<section id="conclusion">
+			<div class="sec-head">
+				<h2>Conclusion</h2>
+				<p>Synthesis of argument</p>
+			</div>
+
+			<div class="card" style="margin-top:14px;">
+				<p>
+					This website demonstrates how Black visual art functions as both cultural critique and historical interpretation.
+					Framed by Omi and Winant’s racial formation theory, the project shows that art does more than reflect identity—it actively
+					contests and reshapes racial meaning by challenging stereotypes, reclaiming dignity, and insisting on visibility.
+					By placing Catlett and Butler in conversation with Harlem Renaissance writers and Hip Hop’s history of resistance,
+					the project highlights a continuing tradition: cultural production as a tool of liberation.
+				</p>
+			</div>
+		</section>
+
+		<!-- WORKS CITED -->
+		<section id="works">
+			<div class="sec-head">
+				<h2>Works Cited (MLA)</h2>
+				<p></p>
+			</div>
+
+			<div class="card" style="margin-top:14px;">
+				<ul class="list">
+					<li>Catlett, Elizabeth. <em>Sharecropper</em>. 1952 (published 1968–70), linocut. The Metropolitan Museum of Art.</li>
+					<li>CrashCourse. “Rap and Hip Hop: Crash Course Black American History #47.” <em>YouTube</em>, https://www.youtube.com/watch?v=RHCA5b9TkVg.</li>
+					<li>Du Bois, W. E. B. <em>The Souls of Black Folk</em>. 1903.</li>
+					<li>Hurston, Zora Neale. “How It Feels to Be Colored Me.” 1928.</li>
+					<li>Omi, Michael, and Howard Winant. <em>Racial Formation in the United States</em>. 1994.</li>
+					<li>Butler, Bisa. <em>Don’t Tread on Me, God Damn, Let’s Go! — The Harlem Hellfighters</em>. 2021, quilt.</li>
+					<li>National Portrait Gallery, Smithsonian Institution. “Barack Obama” and “Michelle Obama.”</li>
+					<li>Hughes, Langston. <em></em>.</li>
+				</ul>
+
+				<div class="divider"></div>
+
+				<div class="note">
+					<strong>
+				</div>
+			</div>
+		</section>
+
+		<footer>
+			<div class="wrap" style="padding:0">
+				<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+					<span>© Lexi Crowder • African American Studies Final Project</span>
+					<span>Single-file website (HTML/CSS) for easy submission.</span>
+				</div>
+			</div>
+		</footer>
+
+	</main>
+
+	<script>
+		document.querySelectorAll('a[href^="#"]').forEach(a => {
+			a.addEventListener('click', e => {
+				const id = a.getAttribute('href');
+				const el = document.querySelector(id);
+				if (!el) return;
+				e.preventDefault();
+				el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				history.pushState(null, '', id);
+			});
+		});
+	</script>
+</body>
+
+</html>
